@@ -328,7 +328,10 @@ The current configuration is intended for local development. A separate security
 - Enhanced security and deployment configuration.
 - Extended documentation and usability evaluation.
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 9e96fac72f3e97172dd5d23705b8b84660550ece
 ## Project Status
 
 This repository contains the existing project implementation and is being maintained for academic and portfolio purposes.
