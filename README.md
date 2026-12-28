@@ -263,18 +263,6 @@ The current configuration is intended for local development. A separate security
 - Enhanced security and deployment configuration.
 - Extended documentation and usability evaluation.
 
-## Project Credits
-
-OpticAid is a final-year project exploring the application of artificial intelligence and deep learning in eye disease detection.
-
-**Fatiha Arshad**
-
-Project holder and repository maintainer.
-
-**Atif Chaudary**
-
-Primary contributor to the original technical implementation.
-
 ## Project Status
 
 This repository contains the existing project implementation and is being maintained for academic and portfolio purposes.
