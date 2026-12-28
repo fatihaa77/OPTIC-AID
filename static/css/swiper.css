@@ -1,0 +1,82 @@
+.custom-swiper {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 0; /* Ensure spacing around the container */
+    position: relative;
+}
+
+.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Ensure balanced spacing */
+    gap: 40px; /* Increased gap for better spacing */
+    padding: 30px;
+    background: #f8f8f8;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%; /* Ensure slides take proper width */
+    margin: auto;
+}
+
+.slide-content {
+    flex: 1;
+    text-align: left;
+    min-width: 50%; /* Ensure content does not shrink too much */
+}
+
+.slide-content h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.slide-content p {
+    font-size: 16px;
+    color: #555;
+}
+
+.slide-content .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #003366;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.slide-image {
+    flex: 1;
+    max-width: 50%; /* Prevent the image from being too small */
+}
+
+.slide-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.swiper-pagination {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Adjust for smaller screens */
+@media (max-width: 768px) {
+    .swiper-slide {
+        flex-direction: column; /* Stack items vertically on smaller screens */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .slide-content, .slide-image {
+        max-width: 100%;
+    }
+
+    .slide-content {
+        text-align: center;
+    }
+}

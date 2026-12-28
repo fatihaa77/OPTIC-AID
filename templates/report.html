@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Report - opticAID</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .logo {
+            height: 100px;
+        }
+        h1 {
+            color: #004080;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #006699;
+        }
+        .content {
+            margin-left: 20px;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .download-btn {
+            background-color: #004080;
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OpticAid Eye Care</h1>
+        <h2>{{ disease_name }} Disease Report</h2>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Patient Information</div>
+        <div class="content">
+            <p><strong>Name:</strong> {{ patient_name }}</p>
+            <p><strong>Email:</strong> {{ patient_email }}</p>
+            <p><strong>Date of Report:</strong> {{ report_date }}</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Disease Details</div>
+        <div class="content">
+            <p><strong>Disease Name:</strong> {{ disease_name }}</p>
+            <p><strong>Category:</strong> {{ disease_category }}</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Causes</div>
+        <div class="content">
+            <ul>
+            {%  for cause in causes %}
+                <li>{{ cause }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Treatment</div>
+        <div class="content">
+            <ul>
+                {%  for treatment in treatments %}
+                <li>{{ treatment }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Medications</div>
+        <div class="content">
+            <ul>
+                {%  for medication in medications %}
+                <li>{{ medication }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}OpticAid :: Dashboard{% endblock title %}
+{% block content %}
+    <div class="dashboard">
+        <div class="profile-card">
+            <div class="profile-info">
+                <div class="avatar">{{ initials }}</div>
+                <div class="details">
+                    <h2>{{ user.first_name }}</h2>
+                    <p class="label">{{ user.email }}</p>
+                    {% if user.occupation %}
+                        <p class="label">{{ user.occupation }}</p>
+                    {% endif %}
+                    {% if user.experience > 0 %}
+                        <p class="label">{{ user.experience }} years of Experience</p>
+                    {% endif %}
+                </div>
+            </div>
+            {#            <div class="actions">#}
+            {#                <button class="btn Maps_btn">Show Maps</button>#}
+            {#                <button class="settings" onclick="openUniqueModal()">⚙</button>#}
+            {#            </div>#}
+        </div>
+        <div class="alert-message" style="margin-top: 40px; margin-bottom: 36px;">
+            {% if messages %} {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mt-3" role="alert" style="font-weight: bold;">
+                    {{ message }}
+                </div>
+            {% endfor %} {% endif %}
+        </div>
+        <div class="content">
+            <div class="card detect">
+                <form method="POST" action="{% url 'customer_portal:detect_customer' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <h3>DETECT NOW!</h3>
+                    <p>Image type</p>
+                    <select id="Eye" name="eye_type">
+                        <option value="Posterior" selected>Posterior</option>
+                        <option value="Anterior">Anterior</option>
+                    </select>
+                    <input type="file" name="image_file" accept="image/jpeg, image/jpg, image/png" required>
+                    <button class="btn" type="submit">Submit</button>
+                </form>
+            </div>
+
+            <div class="card appointment">
+                <form method="POST" action="{% url 'customer_portal:make_appointment' %}">
+                    {% csrf_token %}
+                    <h3>GET APPOINTMENT</h3>
+                    <p>Appointment Data and Time</p>
+                    <input type="datetime-local" name="datetime" id="appointment_datetime"
+                           value="{{ now|date:'Y-m-d\TH:i' }}" required>
+                    <p>Doctor Name</p>
+                    <select id="doctorList" name="doctors">
+                        {% for doctor in doctors %}
+                            <option class="available" value="{{ doctor.id }}"
+                                    {% if forloop.first %}selected{% endif %}>{{ doctor.first_name }}</option>
+                        {% endfor %}
+                    </select>
+                    <p>Previous Records</p>
+                    <select id="recordList" name="records">
+                        {% for record in records %}
+                            <option class="available" value="{{ record.id }}"
+                                    {% if forloop.first %}selected{% endif %}>{{ record.prediction | title }}
+                                ({{ record.created_at }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn" type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+        <div class="content">
+            <div class="card records">
+                <h3>PREVIOUS RECORDS</h3>
+                <div class="scrollable-content">
+                    {% for record in records %}
+                        <p><b>{{ forloop.counter }}.</b> Against <b>{{ record.eye_type }}</b> is
+                            <b>{{ record.prediction | title }} on {{ record.created_at }}</b>. <a
+                                    href="/media/{{ record.eye_image }}" target="_blank">View
+                                Image</a> |
+                            <a href="{% url 'customer_portal:generate_report' record.id %}">Download Report</a>
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="card records">
+                <h3>APPOINTMENTS</h3>
+                <div class="scrollable-content">
+                    {% for appointment in appointments %}
+                        <p><b>{{ forloop.counter }}.</b> Appointment with <b>{{ appointment.doctor.first_name }}</b>
+                            on {{ appointment.datetime | date }} at {{ appointment.datetime | time }} is
+                            <b>{{ appointment.approved_status }}</b></p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="profile-card know">
+            <h3>Did You Know?</h3>
+            <div class="info1">
+                Your eyes can focus on 50+ objects per second!
+            </div>
+            <div class="info1">
+                The human eye blinks about 4.2 million times a year.
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="unique_modal_overlay" id="unique_modal_overlay">
+        <div class="unique_modal_container">
+
+            <div class="unique_modal_sidebar">
+                <button onclick="showUniqueSection('unique_profile')">Edit Profile</button>
+                <button onclick="showUniqueSection('unique_password')">Change Password</button>
+                <button onclick="showUniqueSection('unique_avatar')">Update Avatar</button>
+                <button onclick="uniqueLogout()">Logout</button>
+            </div>
+
+
+            <div class="unique_modal_content active" id="unique_profile">
+                <h2>Edit Profile</h2>
+                <div class="unique_input_group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter full name">
+                </div>
+                <div class="unique_input_group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email">
+                </div>
+                <div class="unique_input_group">
+                    <label>Address</label>
+                    <input type="text" placeholder="Enter address">
+                </div>
+                <button class="unique_save_button">Save Changes</button>
+            </div>
+
+            <div class="unique_modal_content" id="unique_password">
+                <h2>Change Password</h2>
+                <div class="unique_input_group">
+                    <label>New Password</label>
+                    <input type="password" placeholder="Enter new password">
+                </div>
+                <div class="unique_input_group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm new password">
+                </div>
+                <button class="unique_save_button">Update Password</button>
+            </div>
+
+            <div class="unique_modal_content" id="unique_avatar">
+                <h2>Update Avatar</h2>
+                <div class="unique_input_group">
+                    <label>Upload New Picture</label>
+                    <input type="file">
+                </div>
+                <button class="unique_save_button">Upload Avatar</button>
+            </div>
+
+            <button class="unique_close_button" onclick="closeUniqueModal()">×</button>
+        </div>
+    </div>
+    <script>
+        // Set the min attribute to the current date and time dynamically
+        document.addEventListener('DOMContentLoaded', function () {
+            var currentDateTime = new Date();
+            var formattedDateTime = currentDateTime.toISOString().slice(0, 16); // Format as YYYY-MM-DDTHH:MM
+            var inputElement = document.getElementById('appointment_datetime');
+
+            inputElement.setAttribute('min', formattedDateTime); // Set the min value
+        });
+    </script>
+{% endblock content %}

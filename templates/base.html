@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/doc.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/SignUp.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/settings.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="{% static 'css/swiper.css' %}">
+
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="logo"><a href="{% url 'website:home' %}"><img src="{% static 'images/img.jpg' %}" alt="Logo"></a>
+    </div>
+
+    <div class="links">
+        <ul>
+            <li><a href="{% url 'website:home' %}">About Us</a></li>
+            <li><a href="{% url 'website:services' %}">Services</a></li>
+            <li><a href="{% url 'website:contact' %}">Contact Us</a></li>
+        </ul>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="buttons">
+            {% if user.role == 'Doctor' %}
+                <a href="{% url 'doctor_portal:doctor_dashboard' %}" class="Dashboard_btn">Dashboard</a>
+            {% else %}
+                <a href="{% url 'customer_portal:customer_dashboard' %}" class="Dashboard_btn">Dashboard</a>
+            {% endif %}
+            <a href="{% url 'authentication:logout' %}" class="Logout_btn">Logout</a>
+        </div>
+    {% else %}
+        <div class="buttons">
+            <a href="{% url 'authentication:login' %}" class="Login_btn">Login</a>
+            <a href="{% url 'authentication:register' %}" class="Signup_btn">Sign Up</a>
+        </div>
+    {% endif %}
+</nav>
+
+{% block content %}
+{% endblock content %}
+</body>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="{% static '/javascript/swiper.js' %}"></script>
+
+</html>

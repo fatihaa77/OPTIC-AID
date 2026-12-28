@@ -1,0 +1,53 @@
+.doctors_of_eye {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.doctor_card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #b0c4de;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.doctor_card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.doctor_info {
+    flex: 1;
+}
+
+.doctor_info h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+.doctor_info p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .doctor_card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .doctor_card img {
+        width: 60px;
+        height: 60px;
+    }
+}

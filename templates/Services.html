@@ -1,0 +1,151 @@
+{% extends "base.html"%}
+{% load static %}
+{% block title %}OpticAid :: Services{% endblock title %}
+{% block content %}
+
+    <section class="vision-container">
+        <div class="vision-header">
+            <h2 class="vision-title">Our Vision for Eye Health</h2>
+            <p class="vision-subtitle">Empowering You to See Clearly</p>
+        </div>
+        <div class="vision-content">
+            <div class="vision-card">
+                <img src="{% static 'images/eye_img.jpg' %}" alt="Founding Principles" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Founding Principles</h3>
+                    <p class="vision-desc">
+                        OpticAid was founded with the mission to revolutionize the way eye diseases are detected and
+                        managed.
+                        Our founders recognized the need for accessible and accurate eye health solutions that empower
+                        individuals
+                        to take charge of their vision.
+                    </p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="{% static 'images/huge_eyes.jpg' %}" alt="Commitment to Innovation" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Commitment to Innovation</h3>
+                    <p class="vision-desc">
+                        At OpticAid, we are dedicated to continuous innovation in eye health technology. Our team of
+                        experts works
+                        tirelessly to develop cutting-edge algorithms and tools that assess eye conditions from the
+                        comfort of your home.
+                    </p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="{% static 'images/eye3_img.jpg' %}" alt="Community-Centric Approach" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Community-Centric Approach</h3>
+                    <p class="vision-desc">
+                        We believe in a community-centric approach to eye health. OpticAid not only provides disease
+                        detection
+                        but also connects users with local clinics for follow-up appointments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctors_of_eye">
+        {% for doctor in doctors %}
+        <div class="doctor_card">
+            <img src="{% static 'images/doc1.jpg' %}" alt="Doctor">
+            <div class="doctor_info">
+                <h3>{{ doctor.first_name }}</h3>
+                <p>{{ doctor.occupation }} - {{ doctor.experience }} years experience</p>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="vision-container">
+        <div class="vision-header">
+            <h2 class="vision-title">Personalized Clinic Recommendations</h2>
+            <p class="vision-subtitle">Empowering You to See Clearly</p>
+        </div>
+        <div class="vision-content">
+            <div class="vision-card">
+                <img src="{% static 'images/glasses3.jpg' %}" alt="Founding Principles" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Treatments and Medications</h3>
+                    <p class="vision-desc">
+                        OpticAid not only identifies potential eye conditions but also provides users
+                         with an overview of standard treatment options and commonly prescribed medications. 
+                    </p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="{% static 'images/eye.png' %}" alt="Commitment to Innovation" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Appointment Availability</h3>
+                    <p class="vision-desc">
+                        At OpticAid, we are dedicated to continuous innovation in eye health technology. Our team of
+                        experts works
+                        tirelessly to develop cutting-edge algorithms and tools that assess eye conditions from the
+                        comfort of your home.
+                    </p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="{% static 'images/trusted.jpg' %}" alt="Community-Centric Approach" class="vision-img">
+                <div class="vision-text">
+                    <h3 class="vision-heading">Trusted Provider Network</h3>
+                    <p class="vision-desc">
+                        We believe in a community-centric approach to eye health. OpticAid not only provides disease
+                        detection
+                        but also connects users with local clinics for follow-up appointments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h2 class="footer-logo">OpticAid</h2>
+                <p class="footer-description">
+                    Your trusted partner in detecting and managing eye diseases effectively and conveniently.
+                </p>
+                <div class="footer-logo-img">
+                    <img src="{% static 'images/image.png' %}" alt="OpticAid Logo">
+                </div>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h3 class="footer-heading">Important Links</h3>
+                <ul class="footer-list">
+                    <li><a href="{% url 'authentication:register' %}">Appointment</a></li>
+                    <li><a href="{% url 'authentication:register' %}">Doctors</a></li>
+                    <li><a href="{% url 'website:services' %}">Services</a></li>
+                    <li><a href="{% url 'website:home' %}">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h3 class="footer-heading">Contact Us</h3>
+                <p>Call: (237) 681-812-255</p>
+                <p>Email: <a href="mailto:oticaid@gmail.com">oticaid@gmail.com</a></p>
+                <p>Address: 0123 Some place, Pakistan</p>
+            </div>
+
+            <div class="footer-section footer-newsletter">
+                <h3 class="footer-heading">Newsletter</h3>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">&#10148;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+{% endblock content %}

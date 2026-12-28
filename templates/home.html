@@ -1,0 +1,169 @@
+{% extends "base.html"%}
+{% load static %}
+{% block title %}OpticAid :: Home{% endblock title %}
+{% block content %}
+    <section class="First-container">
+        <div class="first-content">
+            <h1>Welcome To OpticAid</h1>
+            <p>Your trusted partner in detecting and managing eye diseases effectively and conveniently</p>
+            <div class="first-buttons">
+                <a href="{% url 'authentication:login' %}" class="Detect_btn">Detect Now</a>
+                <a href="{% url 'authentication:login' %}" class="Book_btn">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="custom-swiper">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+                <div class="slide-image">
+                    <img src="{% static '/images/fake.jpeg' %}" alt="Doctor Appointments">
+                </div>
+                <div class="slide-content">
+                    <h2>Doctor Appointments</h2>
+                    <p>SignUp and book an appointment directly.</p>
+                    <a href="{% url 'authentication:register' %}" class="btn" id="appoint_btn">Learn More</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="slide-image">
+                    <img src="{% static '/images/ulluhoja.jpg' %}" alt="Find Nearby Clinics">
+                </div>
+                <div class="slide-content">
+                    <h2>Generate Reports</h2>
+                    <p>Get treatments and medications.</p>
+                    <a href="{% url 'authentication:register' %}" class="btn" id="nearby_btn">Learn More</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="slide-image">
+                    <img src="{% static '/images/checkup3.jpeg' %}" alt="Advanced Detection">
+                </div>
+                <div class="slide-content">
+                    <h2>Advanced Detection</h2>
+                    <p>Utilizing technology to detect eye diseases early for better treatment.</p>
+                    <a href="{% url 'authentication:register' %}" class="btn" id="adv_btn">Learn More</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <section class="process-section">
+        <div class="process-container">
+            <h2 class="process-title">Our Process</h2>
+            <p class="process-subtitle">
+                Understanding how we help you detect eye diseases in a few simple steps.
+            </p>
+
+            <div class="process-steps">
+                <div class="process-card">
+                    <h3>Assessment</h3>
+                    <p>Begin with a comprehensive assessment where you provide your symptoms and medical history for
+                        accurate analysis.</p>
+                </div>
+                <div class="process-card">
+                    <h3>Detection</h3>
+                    <p>Our advanced algorithms analyze your input and generate results indicating potential eye
+                        diseases, if any.</p>
+                </div>
+                <div class="process-card process-card-full">
+                    <h3>Follow-Up</h3>
+                    <p>Receive immediate recommendations for nearby clinics and schedule appointments for further
+                        evaluation and treatment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="service-section">
+        <div class="service-container">
+            <h2 class="service-title">Our Comprehensive Service</h2>
+            <p class="service-subtitle">
+                Explore the various services we provide for eye health management.
+            </p>
+
+            <div class="service-list">
+                <div class="service-item">
+                    <img src="{% static '/images/eye2_img.jpg' %}" alt="Disease Detection">
+                    <div class="service-text">
+                        <h3>Disease Detection</h3>
+                        <p>We utilize state-of-the-art technology to accurately detect a wide range of eye diseases,
+                            ensuring timely intervention.</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-text">
+                        <h3>Report Generation</h3>
+                        <p>Get phycisian approved-recommendations for medications and treatments. </p>
+                    </div>
+                    <img src="{% static '/images/glasses2.jpg' %}" alt="Clinic Recommendations">
+                </div>
+                <div class="service-item">
+                    <img src="{% static '/images/suregon.jpg' %}" alt="Appointment Scheduling">
+                    <div class="service-text">
+                        <h3>Appointment Scheduling</h3>
+                        <p>Simplify the process of booking appointments with clinics through our platform, saving you
+                            time and hassle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h2 class="footer-logo">OpticAid</h2>
+                <p class="footer-description">
+                    Your trusted partner in detecting and managing eye diseases effectively and conveniently.
+                </p>
+                <div class="footer-logo-img">
+                    <img src="{% static '/images/image.png' %}" alt="OpticAid Logo">
+                </div>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h3 class="footer-heading">Important Links</h3>
+                <ul class="footer-list">
+                    <li><a href="{% url 'authentication:register' %}">Appointment</a></li>
+                    <li><a href="{% url 'authentication:register' %}">Doctors</a></li>
+                    <li><a href="{% url 'website:services' %}">Services</a></li>
+                    <li><a href="{% url 'website:home' %}">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h3 class="footer-heading">Contact Us</h3>
+                <p>Call: (237) 681-812-255</p>
+                <p>Email: <a href="mailto:oticaid@gmail.com">oticaid@gmail.com</a></p>
+                <p>Address: 0123 Some place, Pakistan</p>
+            </div>
+
+            <div class="footer-section footer-newsletter">
+                <h3 class="footer-heading">Newsletter</h3>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">&#10148;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+{% endblock content %}

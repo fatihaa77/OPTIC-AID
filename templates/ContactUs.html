@@ -1,0 +1,50 @@
+{% extends "base.html"%}
+{% block title %}OpticAid :: Contact Us{% endblock title %}
+{% block content %}
+    <section class="contact-container">
+        <div class="contact-header">
+            <h2 class="contact-title">Contact Us</h2>
+            <p class="contact-subtitle">BETTER INFORMATION, BETTER HEALTH</p>
+        </div>
+        <div class="alert-message">
+            {% if messages %} {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mt-3" role="alert" style="font-weight: bold;">
+                    {{ message }}
+                </div>
+            {% endfor %} {% endif %}
+        </div>
+        <form class="contact-form" action="{% url 'website:contact' %}" method="post">
+            {% csrf_token %}
+            <div class="contact-row">
+                <div class="contact-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="contact-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" name="gender">
+                        <option value="" selected disabled>Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="contact-row">
+                <div class="contact-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="contact-group">
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+            <div class="contact-message">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="contact-submit">SUBMIT</button>
+        </form>
+    </section>
+    {% endblock content %}
