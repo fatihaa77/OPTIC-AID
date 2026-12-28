@@ -37,6 +37,71 @@ The project demonstrates the integration of artificial intelligence, computer vi
 | Database integration | SQLite for local development and optional PostgreSQL configuration. |
 | Environment configuration | Environment-based management of application settings. |
 
+
+## Application Screenshots
+
+### Website and Services
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01-website/01-homepage.jpg" width="100%" alt="OpticAid Homepage">
+      <br><b>Homepage</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01-website/05-services-overview.jpg" width="100%" alt="Services Overview">
+      <br><b>Services Overview</b>
+    </td>
+  </tr>
+</table>
+
+### Authentication and Patient Portal
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/02-authentication/11-login.jpg" width="100%" alt="Login Interface">
+      <br><b>User Authentication</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/03-patient-dashboard/12-patient-dashboard.png" width="100%" alt="Patient Dashboard">
+      <br><b>Patient Dashboard</b>
+    </td>
+  </tr>
+</table>
+
+### AI-Powered Eye Disease Detection
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04-disease-detection/13-image-type-selection.png" width="100%" alt="Eye Image Selection">
+      <br><b>Eye Image Type Selection</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04-disease-detection/15-prediction-result.png" width="100%" alt="AI Prediction Results">
+      <br><b>AI Prediction Results</b>
+    </td>
+  </tr>
+</table>
+
+### Appointment Management and Doctor Portal
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/05-appointments/22-appointment-form.png" width="100%" alt="Appointment Booking">
+      <br><b>Appointment Booking</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/06-doctor-dashboard/27-doctor-dashboard.png" width="100%" alt="Doctor Dashboard">
+      <br><b>Doctor Dashboard</b>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -263,17 +328,6 @@ The current configuration is intended for local development. A separate security
 - Enhanced security and deployment configuration.
 - Extended documentation and usability evaluation.
 
-## Project Credits
-
-OpticAid is a final-year project exploring the application of artificial intelligence and deep learning in eye disease detection.
-
-**Fatiha Arshad**
-
-Project holder and repository maintainer.
-
-**Atif Chaudary**
-
-Primary contributor to the original technical implementation.
 
 ## Project Status
 
@@ -284,3 +338,4 @@ Fresh-installation testing, model evaluation and production-readiness assessment
 ## Medical Disclaimer
 
 OpticAid is an academic software project intended for educational and research purposes. It is not a clinically validated diagnostic system and should not be used as a substitute for professional medical examination, diagnosis or treatment.
+
